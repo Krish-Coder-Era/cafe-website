@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Cafe Cansanova – Specialty coffee, fresh pastries & welcoming vibes in Uttar Pradesh, India."/>
+  <title>Cafe Cansanova – Every Sip, Every Moment</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #fdfaf7;
+      --text: #2e1b10;
+      --coffee: #3a2118;
+      --accent: #b98a5f;
+      --gold: #d4b08a;
+      --light: #f8f1e6;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,0.08);
+      --transition: all 0.35s ease;
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 1.06rem;
+    }
+
+    header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(58,33,24,0.92);
+      color: white;
+      padding: 1.2rem 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      backdrop-filter: blur(8px);
+      transition: var(--transition);
+    }
+
+    header.scrolled { padding: 1rem 6%; box-shadow: 0 4px 20px rgba(0,0,0,0.2); }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 5vw, 2.5rem);
+      font-weight: 700;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 2rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+
+    nav a:hover { color: var(--gold); }
+
+    .hero {
+      height: 90vh;
+      min-height: 680px;
+      background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.4)),
+                  url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=2340&q=85') center/cover no-repeat fixed;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 0 6%;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 9vw, 6.8rem);
+      margin-bottom: 1.2rem;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.6);
+    }
+
+    .hero p {
+      font-size: clamp(1.3rem, 3.5vw, 1.7rem);
+      max-width: 760px;
+      margin: 0 auto 2.5rem;
+    }
+
+    .btn {
+      padding: 1rem 2.6rem;
+      background: var(--accent);
+      color: white;
+      font-weight: 600;
+      font-size: 1.1rem;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: var(--transition);
+      box-shadow: 0 8px 24px rgba(185,138,95,0.3);
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background: var(--gold);
+      transform: translateY(-4px);
+      box-shadow: 0 16px 40px rgba(212,176,138,0.45);
+    }
+
+    .section {
+      padding: 8rem 6% 6rem;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 4.2rem);
+      color: var(--coffee);
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+
+    .section h2::after {
+      content: '';
+      position: absolute;
+      bottom: -14px; left: 50%;
+      transform: translateX(-50%);
+      width: 90px; height: 4px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    #about p {
+      max-width: 780px;
+      margin: 0 auto 1.8rem;
+      font-size: 1.1rem;
+      color: #4a372c;
+      text-align: center;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.2rem;
+      margin: 3rem 0;
+    }
+
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 2rem 1.6rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+      transition: var(--transition);
+    }
+
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.12);
+    }
+
+    .service-card h3 {
+      font-size: 1.4rem;
+      margin: 1rem 0 0.8rem;
+      color: var(--coffee);
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.8rem;
+    }
+
+    .gallery-grid img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      border-radius: var(--radius);
+      transition: var(--transition);
+      box-shadow: var(--shadow);
+    }
+
+    .gallery-grid img:hover {
+      transform: scale(1.04);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      margin-top: 4rem;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+    }
+
+    .menu-card:hover { transform: translateY(-12px); }
+
+    .menu-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+    }
+
+    .menu-card-body {
+      padding: 1.6rem;
+      text-align: center;
+    }
+
+    .menu-card h3 {
+      font-size: 1.35rem;
+      color: var(--coffee);
+      margin-bottom: 0.5rem;
+    }
+
+    .menu-card p { color: #5c4033; margin-bottom: 1rem; }
+
+    .price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .contact {
+      background: var(--coffee);
+      color: white;
+      text-align: center;
+      padding: 7rem 6%;
+    }
+
+    .contact h2 { color: white; }
+
+    .whatsapp { background: #25D366; margin-top: 2rem; }
+
+    footer {
+      background: var(--coffee);
+      color: #d9c2a8;
+      text-align: center;
+      padding: 3rem 6%;
+      font-size: 0.95rem;
+    }
+
+    @media (max-width: 768px) {
+      .section { padding: 6rem 6% 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header id="header">
+  <div class="logo">Cansanova</div>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#menu">Menu</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div>
+    <h1>Cafe Cansanova</h1>
+    <p>Where passion meets every cup. Handcrafted brews, fresh bakes, and moments worth savoring.</p>
+    <a href="#menu" class="btn">Explore Menu</a>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <h2>About Us</h2>
+  <p>At Cafe Cansanova, we believe coffee is more than a drink — it's an experience. Founded with a love for quality beans and genuine hospitality, we source the finest ingredients to craft brews and bites that warm the heart.</p>
+  <p>Our cozy space in Uttar Pradesh is designed for quiet mornings, friendly catch-ups, or a quick escape. Every detail — from the aroma to the smile — is crafted to make you feel at home.</p>
+</section>
+
+<section class="section" id="services">
+  <h2>What We Offer</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <h3>Perfect Ambiance</h3>
+      <p>Cozy seating, warm lighting, and a welcoming vibe designed for comfort and relaxation.</p>
+    </div>
+    <div class="service-card">
+      <h3>Delicious Coffee</h3>
+      <p>Expertly roasted beans, hand-pulled espressos, and signature blends made with care.</p>
+    </div>
+    <div class="service-card">
+      <h3>Fresh Food</h3>
+      <p>House-baked pastries, light bites, and daily specials using quality, fresh ingredients.</p>
+    </div>
+    <div class="service-card">
+      <h3>Great Hospitality</h3>
+      <p>Friendly team dedicated to making every visit memorable and enjoyable.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="menu">
+  <h2>Our Signature Picks</h2>
+  <div class="menu-grid">
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1517256064527-09c73fc73e38?auto=format&fit=crop&w=900&q=85" alt="Cappuccino with latte art">
+      <div class="menu-card-body">
+        <h3>Cappuccino</h3>
+        <p>Rich espresso with silky steamed milk foam</p>
+        <div class="price">₹180</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1550617931-eb3a88e84519?auto=format&fit=crop&w=900&q=85" alt="Chocolate pastry">
+      <div class="menu-card-body">
+        <h3>Chocolate Pastry</h3>
+        <p>Flaky layers with premium dark chocolate</p>
+        <div class="price">₹130</div>
+      </div>
+    </div>
+
+    <div class="menu-card">
+      <img src="https://images.unsplash.com/photo-1572449043416-55f4685c9bb7?auto=format&fit=crop&w=900&q=85" alt="Iced caramel latte">
+      <div class="menu-card-body">
+        <h3>Iced Caramel Latte</h3>
+        <p>Chilled brew, caramel, cream topping</p>
+        <div class="price">₹210</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="gallery">
+  <h2>Gallery</h2>
+  <div class="gallery-grid">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" alt="Cozy cafe seating with warm lighting">
+    <img src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=1200&q=85" alt="Barista pouring latte art">
+    <img src="https://images.unsplash.com/photo-1464306076886-debca5e8a6b0?auto=format&fit=crop&w=1200&q=85" alt="Fresh pastries display">
+    <img src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=1200&q=85" alt="Cafe interior ambiance">
+    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=1200&q=85" alt="Coffee cups on wooden table">
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Come Visit Us</h2>
+  <p>📍 Moradabad / Rampur Road Area, Uttar Pradesh, India</p>
+  <p>📞 +91 98765 43210</p>
+  <p>Open Daily • 8:00 AM – 10:00 PM</p>
+  <a href="https://wa.me/919876543210?text=Hi%20Cafe%20Cansanova%2C%20I'd%20like%20to%20order%20or%20visit!" class="btn whatsapp" target="_blank" rel="noopener">
+    Message on WhatsApp
+  </a>
+</section>
+
+<footer>
+  <p>© 2026 Cafe Cansanova – Good Coffee. Good Mood. Crafted with passion in Uttar Pradesh.</p>
+</footer>
+
+<script>
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').classList.toggle('scrolled', window.scrollY > 100);
+  });
+</script>
+
+</body>
+</html>
